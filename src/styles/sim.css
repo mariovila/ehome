@@ -1,0 +1,1106 @@
+/* ==========================================================================
+   Simulación: barra de controles, casa simulada y sala de control
+   ========================================================================== */
+
+/* ---------- Barra de controles ---------- */
+
+.simbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 20px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  position: sticky;
+  top: 52px;
+  z-index: 40;
+}
+.simbar--off {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.simbar .ic {
+  width: 15px;
+  height: 15px;
+}
+.simbar__k {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 620;
+}
+.simbar__hint {
+  color: var(--ink-3);
+}
+.simbar__clock {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.08);
+}
+.simbar__clock b {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.simbar__clock small {
+  color: rgb(255 255 255 / 0.6);
+}
+.simbar__btn,
+.simbar__seg {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+  font-size: 12.5px;
+  font-weight: 560;
+}
+.simbar__btn:hover,
+.simbar__seg:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+.simbar__btn--play {
+  background: var(--glow);
+  color: var(--ink);
+}
+.simbar__btn--play:hover {
+  background: #ffcd66;
+}
+.simbar__btn--play.is-on {
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+}
+.simbar__group {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.05);
+}
+.simbar__seg {
+  background: transparent;
+  height: 26px;
+}
+.simbar__seg.is-on {
+  background: #fff;
+  color: var(--ink);
+}
+.simbar__auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.simbar__end {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.simbar__sel select {
+  height: 30px;
+  border-radius: 8px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 12.5px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.simbar:not(.simbar--off) .simbar__sel select {
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+  border-color: transparent;
+}
+.simbar:not(.simbar--off) .simbar__sel option {
+  color: var(--ink);
+}
+
+/* Indicador en la barra superior del prototipo. */
+.simmini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 8px 0 3px;
+  margin-right: 4px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12.5px;
+}
+.pbar__aux .simmini__play {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--glow);
+}
+.simmini__t {
+  font-weight: 650;
+}
+.simmini em {
+  font-style: normal;
+  color: rgb(255 255 255 / 0.6);
+}
+
+/* ---------- Feed de eventos ---------- */
+
+.feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 12.5px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+.feed__i {
+  display: grid;
+  grid-template-columns: 42px 20px 1fr;
+  gap: 6px;
+  align-items: start;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+.feed__i:not(:has(.feed__ic)) {
+  grid-template-columns: 42px 1fr;
+}
+.feed__t {
+  color: var(--ink-3);
+}
+.feed__ic .ic {
+  width: 14px;
+  height: 14px;
+  color: var(--ink-3);
+}
+.feed__i--sistema .feed__x {
+  font-weight: 620;
+  color: var(--crit);
+}
+.feed__i--sistema .feed__ic .ic {
+  color: var(--crit);
+}
+.feed__i--dispositivo .feed__ic .ic {
+  color: var(--warn);
+}
+.feed__i--visita .feed__ic .ic {
+  color: var(--att);
+}
+.feed__x em {
+  display: block;
+  color: var(--ink-3);
+  font-style: normal;
+  margin-top: 2px;
+}
+.feed__empty {
+  color: var(--ink-3);
+  padding: 8px 0;
+}
+
+/* ---------- Casa simulada ---------- */
+
+.house__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+  gap: 16px;
+  padding: 20px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.house__main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.house__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.house__head h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 2px 0 4px;
+}
+.house__head p {
+  color: var(--ink-3);
+  margin: 0;
+  font-size: 13px;
+}
+.house__k {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.house__now {
+  text-align: right;
+}
+.house__now b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 18px;
+  margin-top: 2px;
+}
+.house__now small,
+.house--compact .house__head small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.house__plan .plan {
+  width: 100%;
+  max-height: 340px;
+}
+.plan__room.is-click {
+  cursor: pointer;
+}
+.plan__room.is-click:hover rect {
+  fill: var(--rc);
+  fill-opacity: 0.18;
+}
+.plan__room.is-quiet rect {
+  fill: url(#hatch);
+}
+.house__acts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.house__hint,
+.house__note {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin: 8px 0 0;
+}
+.house__hint .ic,
+.house__note .ic,
+.house__watch .ic {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin-top: 1px;
+}
+.house__note a {
+  color: var(--att);
+}
+.house__side,
+.house__events,
+.house__alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.house__h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  margin: 6px 0 0;
+}
+.house__h .ic {
+  width: 16px;
+  height: 16px;
+}
+.house__p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.house__watch {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--att-bg);
+  color: var(--att);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.house__rules {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 12.5px;
+}
+.house__rules div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+.house__rules dt {
+  color: var(--ink-3);
+}
+.house__rules dd {
+  margin: 0;
+}
+.house__devs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.house__devs li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line-2);
+  font-size: 12.5px;
+}
+.house__devs li.is-off {
+  background: var(--warn-bg);
+}
+.house__dev {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.house__dev .ic {
+  width: 15px;
+  height: 15px;
+  color: var(--ink-3);
+}
+.house__dev small {
+  color: var(--ink-3);
+  margin-left: 4px;
+}
+.house__devst em {
+  font-style: normal;
+  color: var(--warn);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.house__devst .ic {
+  width: 13px;
+  height: 13px;
+}
+.house__devact {
+  display: inline-flex;
+  gap: 4px;
+}
+.house__devact .btn {
+  width: 30px;
+  height: 28px;
+  padding: 0;
+}
+.house__devact .ic {
+  width: 14px;
+  height: 14px;
+}
+.house__al {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.house__al a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-2);
+  font-size: 13px;
+}
+.house__al small {
+  grid-column: 2 / -1;
+  color: var(--ink-3);
+}
+.house__empty {
+  max-width: 520px;
+  margin: 80px auto;
+  text-align: center;
+  color: var(--ink-2);
+}
+.house__empty > .ic {
+  width: 40px;
+  height: 40px;
+  color: var(--ink-3);
+}
+.house--compact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.house--compact .house__head b {
+  display: block;
+  font-size: 16px;
+}
+.house--compact .house__plan .plan {
+  max-height: 200px;
+}
+
+/* ---------- Sala de control ---------- */
+
+.sala__off,
+.sala__opts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0;
+  padding: 10px 20px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.sala__off .ic,
+.sala__opts .ic {
+  width: 14px;
+  height: 14px;
+}
+.sala__opts label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--ink);
+  font-weight: 560;
+  cursor: pointer;
+}
+.sala__opts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--att);
+}
+.sala__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 16px;
+  padding: 0 20px 16px;
+  align-items: start;
+}
+.sala__pane {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sala__h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 620;
+  color: var(--ink-2);
+  margin: 0;
+}
+.sala__h .ic {
+  width: 14px;
+  height: 14px;
+}
+/* El panel se ve entero, reducido, dentro de un marco. */
+.sala__zoom--panel {
+  --pz: 0.6;
+  --ph: max(560px, calc(100vh - 190px));
+  height: var(--ph);
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line);
+  background: var(--bg);
+}
+.sala__zoom--panel > panel-app {
+  display: block;
+  zoom: var(--pz);
+  height: calc(var(--ph) / var(--pz));
+  overflow-y: auto;
+}
+.sala__zoom--panel .pn {
+  min-height: 100%;
+}
+.sala__zoom--panel .pn-side {
+  top: 0;
+  height: calc(var(--ph) / var(--pz));
+}
+.sala__zoom--phone .phone {
+  zoom: 0.62;
+}
+.sala__bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 0 20px 24px;
+}
+.sala__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sala__muted {
+  color: var(--ink-3);
+  font-size: 13px;
+  margin: 0;
+}
+
+@media (max-width: 1250px) {
+  .sala__top {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sala__pane--panel {
+    grid-column: 1 / -1;
+  }
+  .sala__bottom,
+  .house__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Que el color de la estancia no parpadee al cambiar de habitación. */
+.plan__room rect {
+  transition:
+    fill 0.3s,
+    fill-opacity 0.3s;
+}
+
+/* ---------- Jornada: indicadores, guía y personas ---------- */
+
+.sala__seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 9px;
+  background: var(--bg-2);
+}
+.sala__seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 560;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.sala__seg button.is-on {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+.sala__h small {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.sala__kpis {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(8, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 20px 0;
+}
+.sala__kpis .kpi {
+  padding: 10px 12px;
+}
+.sala__kpis .kpi b {
+  font-size: 22px;
+}
+.sala__kpis .kpi small {
+  font-size: 11px;
+  display: block;
+}
+.sala__kpis .kpi--title b {
+  font-size: 16px;
+}
+.kpi--att {
+  background: var(--att-bg);
+}
+.kpi--att b {
+  color: var(--att);
+}
+.kpi__l {
+  font-size: 11.5px !important;
+}
+.guide {
+  margin: 12px 20px 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  display: grid;
+  gap: 10px;
+}
+.guide__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+.guide__roles small {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+.guide__k {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 640;
+  font-size: 13px;
+}
+.guide__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+.guide__steps li {
+  display: flex;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg);
+  opacity: 0.75;
+}
+.guide__steps li.is-now {
+  opacity: 1;
+  background: var(--att-bg);
+  box-shadow: 0 0 0 1.5px var(--att);
+}
+.guide__steps li.is-done {
+  opacity: 1;
+  background: var(--ok-bg);
+}
+.guide__steps b {
+  font-size: 13px;
+}
+.guide__steps b a {
+  color: inherit;
+}
+.guide__steps p {
+  margin: 2px 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.guide__steps small {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.guide__dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 650;
+}
+.guide__dot .ic {
+  width: 13px;
+  height: 13px;
+  color: var(--ok);
+}
+.sala__people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  padding: 0 20px 16px;
+}
+.pchip {
+  display: grid;
+  gap: 3px;
+  justify-items: start;
+  text-align: left;
+  border: 0;
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  cursor: pointer;
+}
+.pchip.is-on {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.pchip b {
+  font-size: 13px;
+}
+.pchip span {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.pchip span .ic,
+.pchip em .ic {
+  width: 12px;
+  height: 12px;
+}
+.pchip em {
+  font-style: normal;
+  font-size: 11px;
+}
+.pchip--crit {
+  background: var(--crit-bg);
+  box-shadow: 0 0 0 1px var(--crit-line);
+}
+.pchip--warn {
+  background: var(--warn-bg);
+  box-shadow: 0 0 0 1px var(--warn-line);
+}
+.sala__aid {
+  color: var(--att);
+  font-weight: 600;
+  margin-right: 4px;
+}
+.sala__zoom--car .carframe__screen {
+  width: 760px;
+}
+.sala__zoom--car {
+  zoom: 0.62;
+}
+.sala__top--car {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+.house__pick {
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.car-card__voice {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.car-card__voice.is-on {
+  color: #7ab8ff;
+}
+@media (max-width: 1250px) {
+  .sala__kpis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Jornada: una sola barra, una línea de estado y la tarea actual ---------- */
+
+.jbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 20px;
+  background: var(--ink);
+  color: #fff;
+}
+.jbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 650;
+  font-size: 14px;
+  text-decoration: none;
+}
+.jbar__brand .logo__mark {
+  background: #fff;
+  color: var(--ink);
+}
+.jbar__clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 18px;
+  border-left: 1px solid rgb(255 255 255 / 0.16);
+}
+.jbar__clock b {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.jbar__clock small {
+  color: rgb(255 255 255 / 0.6);
+  font-size: 12px;
+}
+.jbar__play {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: var(--glow);
+  color: var(--ink);
+  cursor: pointer;
+}
+.jbar__play .ic {
+  width: 16px;
+  height: 16px;
+}
+.jbar__f {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgb(255 255 255 / 0.6);
+}
+.jbar__f select {
+  height: 32px;
+  padding: 0 28px 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 560;
+}
+.jbar__f option {
+  color: var(--ink);
+}
+.jbar__role {
+  margin-left: 8px;
+}
+.jbar__role select {
+  border-color: var(--glow);
+}
+.jbar__btn {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 560;
+  cursor: pointer;
+  text-decoration: none;
+}
+.jbar__btn:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.jbar__btn .ic {
+  width: 14px;
+  height: 14px;
+}
+.jbar__end {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 8px;
+}
+
+.sline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  padding: 12px 20px;
+  font-size: 13px;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--line);
+}
+.sline__i b {
+  color: var(--ink);
+  font-weight: 650;
+}
+.sline__i.is-att b {
+  color: var(--att);
+}
+.sline__i.is-warn b {
+  color: var(--warn);
+}
+
+.jtask {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 14px 20px 6px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--att-bg);
+  border: 1px solid #d5defc;
+}
+.jtask--idle {
+  display: block;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 12px 20px 4px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.jtask__n {
+  flex: none;
+  min-width: 34px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: var(--att);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 650;
+}
+.jtask__n--ok {
+  background: var(--ok);
+}
+.jtask__n .ic {
+  width: 14px;
+  height: 14px;
+}
+.jtask__t {
+  flex: 1;
+}
+.jtask__t b {
+  font-size: 14px;
+}
+.jtask__t b a {
+  color: inherit;
+}
+.jtask__t p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.jtask__all {
+  flex: none;
+  max-width: 340px;
+  font-size: 12.5px;
+}
+.jtask__all summary {
+  cursor: pointer;
+  color: var(--att);
+  font-weight: 560;
+}
+.jtask__all ol {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+.jtask__all li {
+  margin: 3px 0;
+}
+.jtask__all li.is-done {
+  color: var(--ink-3);
+  text-decoration: line-through;
+}
+.jtask__all li .ic {
+  width: 12px;
+  height: 12px;
+  color: var(--ok);
+}
+.jtask__all small {
+  color: var(--ink-4);
+}
+.jtask__who {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+}
+
+.sala--jornada .sala__top {
+  padding-top: 14px;
+}
+.sala__h small {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.sala__open {
+  margin-left: auto;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: var(--ink-3);
+}
+.sala__open:hover {
+  background: var(--bg-2);
+  color: var(--ink);
+}
+.sala__sec {
+  margin: 8px 20px 8px;
+  font-size: 12.5px;
+  font-weight: 620;
+  color: var(--ink-2);
+}
+
+/* Fondo más oscuro en la sala y la jornada: las pantallas blancas destacan */
+.sala {
+  min-height: 100vh;
+  background: #d9d6cf;
+}
+.sala .sline {
+  border-bottom-color: rgb(21 23 26 / 0.12);
+}
+.sala .sala__h,
+.sala .sala__sec {
+  color: var(--ink);
+}
+
+/* Panel ampliado: ocupa todo el ancho y los móviles pasan debajo */
+.sala__top--big,
+.sala__top--big.sala__top--car {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  justify-items: center;
+}
+.sala__top--big .sala__pane--panel {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+}
+.sala__big {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid rgb(21 23 26 / 0.15);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 560;
+  cursor: pointer;
+}
+.sala__big .ic {
+  width: 12px;
+  height: 12px;
+}
+.sala__big + .sala__open {
+  margin-left: 0;
+}

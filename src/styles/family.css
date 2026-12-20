@@ -1,0 +1,478 @@
+/* ==========================================================================
+   App de familiares · más cálida, más grande, menos detalle
+   ========================================================================== */
+
+.fam {
+  --bg: #f6f2ec;
+  --bg-2: #ece6dd;
+  --fam-ok: #2f7d5b;
+  --fam-ok-bg: #e5f2ea;
+  background: var(--bg);
+}
+.fam .m-nav {
+  background: rgb(246 242 236 / 0.86);
+}
+.fam .m-tabbar {
+  background: rgb(249 246 241 / 0.88);
+}
+
+.fam-hello {
+  padding: 8px 20px 6px;
+}
+
+.fam-hero {
+  margin: 14px 16px 0;
+  padding: 18px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #fff, #f3f8f4);
+  box-shadow:
+    inset 0 0 0 1px #e1ece4,
+    var(--shadow-1);
+}
+.fam-hero--att {
+  background: linear-gradient(160deg, #fff, #eef2ff);
+  box-shadow:
+    inset 0 0 0 1px #d9e1fb,
+    var(--shadow-1);
+}
+.fam-hero__top {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.fam-hero__k {
+  font-size: 13px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.fam-hero h2 {
+  font-size: 23px;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-top: 2px;
+  text-wrap: balance;
+}
+.fam-hero__p {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.fam-hero__cta {
+  margin-top: 16px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--att);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.fam-list {
+  margin: 0 16px;
+  display: grid;
+  gap: 8px;
+}
+.fam-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.fam-item__ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--fam-ok-bg);
+  color: var(--fam-ok);
+}
+.fam-item__ic .ic {
+  width: 20px;
+  height: 20px;
+}
+.fam-item b {
+  font-size: 16px;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+}
+.fam-item p {
+  font-size: 13.5px;
+  color: var(--ink-3);
+  margin-top: 1px;
+}
+
+.fam-card {
+  margin: 0 16px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.fam-card + .fam-card {
+  margin-top: 10px;
+}
+.fam-week {
+  display: flex;
+  justify-content: space-between;
+}
+.fam-week__d {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.fam-week__dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+.fam-week__dot .ic {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.6;
+}
+.fam-week__dot.is-ok {
+  background: var(--fam-ok-bg);
+  color: var(--fam-ok);
+}
+.fam-week__dot.is-soft {
+  background: #fff3d6;
+  color: #9a6a00;
+}
+.fam-week__dot.is-att {
+  background: var(--att);
+  color: #fff;
+}
+
+.fam-note {
+  display: flex;
+  gap: 8px;
+  padding: 12px 22px 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+.fam-note .ic {
+  margin-top: 1px;
+}
+
+.fam-head {
+  padding: 8px 20px 18px;
+}
+.fam-head--tight {
+  padding-bottom: 14px;
+}
+.fam-head h1 {
+  font-size: 28px;
+  font-weight: 740;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin-top: 12px;
+  text-wrap: balance;
+}
+.fam-head p {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.fam-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.fam-pill--att {
+  background: var(--att-bg);
+  color: var(--att);
+}
+.fam-pill--att .ic {
+  animation: spin 2.4s linear infinite;
+}
+.fam-pill--ok {
+  background: var(--fam-ok-bg);
+  color: var(--fam-ok);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.steps {
+  list-style: none;
+  margin: 0 16px;
+  padding: 18px 16px 6px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.steps li {
+  display: flex;
+  gap: 14px;
+  position: relative;
+  padding-bottom: 18px;
+}
+.steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 30px;
+  bottom: 2px;
+  width: 2px;
+  background: var(--line);
+}
+.steps li.is-done:not(:last-child)::before {
+  background: var(--fam-ok);
+}
+.steps__dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--line);
+  color: #fff;
+}
+.steps__dot .ic {
+  width: 15px;
+  height: 15px;
+  stroke-width: 3;
+}
+.steps li.is-done .steps__dot {
+  background: var(--fam-ok);
+  box-shadow: none;
+}
+.steps li.is-now .steps__dot {
+  background: var(--att-bg);
+  box-shadow: inset 0 0 0 2px var(--att);
+  animation: nowdot 1.6s ease-in-out infinite;
+}
+@keyframes nowdot {
+  50% {
+    box-shadow:
+      inset 0 0 0 2px var(--att),
+      0 0 0 6px rgb(39 83 217 / 0.12);
+  }
+}
+.steps li > div {
+  flex: 1;
+  padding-top: 3px;
+}
+.steps__h {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.steps__h b {
+  font-size: 16px;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+}
+.steps__h span {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.steps p {
+  font-size: 14px;
+  color: var(--ink-2);
+  margin-top: 2px;
+  text-wrap: pretty;
+}
+.steps li:not(.is-done):not(.is-now) b {
+  color: var(--ink-4);
+}
+
+.fam-card--who {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fam-card--who div {
+  flex: 1;
+  display: grid;
+}
+.fam-card--who b {
+  font-size: 15.5px;
+  font-weight: 640;
+}
+.fam-card--who span {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.fam-round {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.fam-priv {
+  margin-top: 12px;
+  display: grid;
+  gap: 16px;
+}
+.fam-priv__top {
+  display: flex;
+  gap: 14px;
+}
+.fam-priv__top b {
+  font-size: 17px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+.fam-priv__top p {
+  font-size: 14px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.fam-priv__ic {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--fam-ok-bg);
+  color: var(--fam-ok);
+}
+.fam-priv__ic.is-on {
+  background: var(--ink);
+  color: #fff;
+}
+.dur {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.dur__b {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border-radius: 14px;
+  background: var(--bg);
+}
+.dur__b b {
+  font-size: 17px;
+  font-weight: 680;
+}
+.dur__b span {
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+.dur__b.is-on {
+  background: var(--ink);
+  color: #fff;
+}
+.dur__b.is-on span {
+  color: rgb(255 255 255 / 0.65);
+}
+.fam-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 0.5px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+.fam-bullets li {
+  display: flex;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.fam-bullets .ic {
+  margin-top: 1px;
+  color: var(--ink-3);
+}
+
+.fam-h3 {
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-4);
+  margin: 4px 0 6px;
+}
+.fam-h3 + .yn {
+  border-top: 0;
+}
+.yn + .fam-h3 {
+  margin-top: 18px;
+}
+.yn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 14.5px;
+  border-top: 0.5px solid var(--line);
+}
+.yn > .ic:first-child {
+  color: var(--ink-3);
+}
+.yn span {
+  flex: 1;
+}
+.yn__y {
+  color: var(--fam-ok);
+  stroke-width: 2.6;
+}
+.yn__n {
+  color: var(--crit);
+  stroke-width: 2.6;
+}
+.yn--no span {
+  color: var(--ink-2);
+}
+.fam-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+.fam-facts div {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+.fam-facts .ic {
+  width: 22px;
+  height: 22px;
+  color: var(--fam-ok);
+  margin-bottom: 4px;
+}
+.fam-facts b {
+  font-size: 15px;
+  font-weight: 680;
+}
+.fam-facts span {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15171a">
+  <meta name="description" content="IoThink e-Home · prototipo navegable y sistema de diseño.">
+  <title>IoThink e-Home · prototipo</title>
+  <script src="/icons.js"></script>
+  <script>
+    // Solo para exportar pantallas a Figma: carga el capturador cuando la URL lo pide.
+    if (location.hash.includes("figmacapture") || location.search.includes("capture")) document.documentElement.classList.add("capture");
+    if (location.hash.includes("figmacapture")) {
+      const s = document.createElement("script");
+      s.src = "https://mcp.figma.com/mcp/html-to-design/capture.js";
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
